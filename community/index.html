@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JongoNet - Student Collaboration Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>JongoNet</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/40x40/6366f1/ffffff?text=JD" alt="User Avatar">
+                    </div>
+                    <div class="user-details">
+                        <span class="username">John Doe</span>
+                        <span class="user-school">CUIB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#dashboard" data-section="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#school-chat" data-section="school-chat">
+                            <i class="fas fa-users"></i>
+                            <span>School Chat</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#general-chat" data-section="general-chat">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>General Chat</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#explore" data-section="explore">
+                            <i class="fas fa-compass"></i>
+                            <span>Explore Projects</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#messages" data-section="messages">
+                            <i class="fas fa-envelope"></i>
+                            <span>Direct Messages</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#profile" data-section="profile">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, John! Here's what's happening in your network.</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <i class="fas fa-project-diagram"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">248</span>
+                                <span class="stat-label">Collaborators</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">4.8</span>
+                                <span class="stat-label">Avg Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="https://via.placeholder.com/32x32/10b981/ffffff?text=SM" alt="User">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Sarah M.</strong> liked your project "Smart Campus App"</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="https://via.placeholder.com/32x32/f59e0b/ffffff?text=MK" alt="User">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Mike K.</strong> commented on "IoT Weather Station"</p>
+                                    <span class="activity-time">4 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="https://via.placeholder.com/32x32/ef4444/ffffff?text=AL" alt="User">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Anna L.</strong> shared a new design in RHIMBS group</p>
+                                    <span class="activity-time">6 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- School Chat Section -->
+            <section id="school-chat" class="content-section">
+                <div class="section-header">
+                    <h1>CUIB School Chat</h1>
+                    <p>Collaborate with your schoolmates</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="school-messages">
+                        <div class="message">
+                            <div class="message-avatar">
+                                <img src="https://via.placeholder.com/40x40/6366f1/ffffff?text=JD" alt="User">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">John Doe</span>
+                                    <span class="message-time">10:30 AM</span>
+                                </div>
+                                <p>Hey everyone! I'm working on a new mobile app project. Anyone interested in collaborating?</p>
+                                <div class="message-actions">
+                                    <button class="action-btn"><i class="fas fa-heart"></i> 5</button>
+                                    <button class="action-btn"><i class="fas fa-reply"></i> Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message">
+                            <div class="message-avatar">
+                                <img src="https://via.placeholder.com/40x40/10b981/ffffff?text=SM" alt="User">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">Sarah Miller</span>
+                                    <span class="message-time">10:45 AM</span>
+                                </div>
+                                <p>That sounds interesting! What kind of app are you thinking about?</p>
+                                <div class="message-actions">
+                                    <button class="action-btn"><i class="fas fa-heart"></i> 2</button>
+                                    <button class="action-btn"><i class="fas fa-reply"></i> Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message..." id="school-chat-input">
+                            <button class="send-btn" id="school-send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-tools">
+                            <button class="tool-btn"><i class="fas fa-paperclip"></i></button>
+                            <button class="tool-btn"><i class="fas fa-image"></i></button>
+                            <button class="tool-btn"><i class="fas fa-code"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Chat Section -->
+            <section id="general-chat" class="content-section">
+                <div class="section-header">
+                    <h1>General Announcements</h1>
+                    <p>Important updates from administrators</p>
+                </div>
+                
+                <div class="announcements-container">
+                    <div class="announcement">
+                        <div class="announcement-header">
+                            <div class="admin-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Admin</span>
+                            </div>
+                            <span class="announcement-time">Yesterday, 2:00 PM</span>
+                        </div>
+                        <h3>Welcome to JongoNet Platform!</h3>
+                        <p>We're excited to launch this collaborative platform for students across CUIB, RHIMBS, HIBMAT, and UB. Start connecting, sharing, and building amazing projects together!</p>
+                        <div class="announcement-actions">
+                            <button class="like-btn"><i class="fas fa-heart"></i> 45 likes</button>
+                        </div>
+                    </div>
+                    
+                    <div class="announcement">
+                        <div class="announcement-header">
+                            <div class="admin-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Admin</span>
+                            </div>
+                            <span class="announcement-time">2 days ago</span>
+                        </div>
+                        <h3>Monthly Project Showcase</h3>
+                        <p>Don't forget to submit your projects for this month's showcase. Top-rated projects will be featured on our homepage!</p>
+                        <div class="announcement-actions">
+                            <button class="like-btn"><i class="fas fa-heart"></i> 32 likes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explore Projects Section -->
+            <section id="explore" class="content-section">
+                <div class="section-header">
+                    <div class="section-title-row">
+                        <div>
+                            <h1>Explore Projects</h1>
+                            <p>Discover amazing projects from students across all schools</p>
+                        </div>
+                        <button class="add-project-btn" id="add-project-btn">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Project</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="explore-filters">
+                    <div class="filter-group">
+                        <label>Filter by skill:</label>
+                        <select id="skill-filter">
+                            <option value="all">All Skills</option>
+                            <option value="design">Design</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="programming">Programming</option>
+                            <option value="research">Research</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Filter by school:</label>
+                        <select id="school-filter">
+                            <option value="all">All Schools</option>
+                            <option value="cuib">CUIB</option>
+                            <option value="rhimbs">RHIMBS</option>
+                            <option value="hibmat">HIBMAT</option>
+                            <option value="ub">UB</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card" data-skill="programming" data-school="cuib">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/300x200/6366f1/ffffff?text=Smart+Campus+App" alt="Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>Smart Campus App</h3>
+                            <p>A mobile application to help students navigate campus facilities and services efficiently.</p>
+                            <div class="project-meta">
+                                <div class="project-author">
+                                    <img src="https://via.placeholder.com/24x24/6366f1/ffffff?text=JD" alt="Author">
+                                    <span>John Doe</span>
+                                </div>
+                                <div class="project-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span>4.8 (24)</span>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="tag">React Native</span>
+                                <span class="tag">Firebase</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn like-btn"><i class="fas fa-heart"></i> 18</button>
+                                <button class="action-btn comment-btn"><i class="fas fa-comment"></i> 7</button>
+                                <button class="action-btn share-btn"><i class="fas fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-skill="electronics" data-school="rhimbs">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/300x200/10b981/ffffff?text=IoT+Weather+Station" alt="Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>IoT Weather Station</h3>
+                            <p>An automated weather monitoring system using Arduino and cloud connectivity.</p>
+                            <div class="project-meta">
+                                <div class="project-author">
+                                    <img src="https://via.placeholder.com/24x24/10b981/ffffff?text=SM" alt="Author">
+                                    <span>Sarah Miller</span>
+                                </div>
+                                <div class="project-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>4.2 (15)</span>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="tag">Arduino</span>
+                                <span class="tag">IoT</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn like-btn"><i class="fas fa-heart"></i> 12</button>
+                                <button class="action-btn comment-btn"><i class="fas fa-comment"></i> 4</button>
+                                <button class="action-btn share-btn"><i class="fas fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-skill="design" data-school="hibmat">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/300x200/f59e0b/ffffff?text=UI+Design+System" alt="Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>Modern UI Design System</h3>
+                            <p>A comprehensive design system for creating consistent and beautiful user interfaces.</p>
+                            <div class="project-meta">
+                                <div class="project-author">
+                                    <img src="https://via.placeholder.com/24x24/f59e0b/ffffff?text=MK" alt="Author">
+                                    <span>Mike Kim</span>
+                                </div>
+                                <div class="project-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span>4.9 (31)</span>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="tag">Figma</span>
+                                <span class="tag">Design</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn like-btn"><i class="fas fa-heart"></i> 25</button>
+                                <button class="action-btn comment-btn"><i class="fas fa-comment"></i> 9</button>
+                                <button class="action-btn share-btn"><i class="fas fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-skill="research" data-school="ub">
+                        <div class="project-image">
+                            <img src="https://via.placeholder.com/300x200/ef4444/ffffff?text=AI+Research" alt="Project">
+                        </div>
+                        <div class="project-content">
+                            <h3>AI-Powered Learning Assistant</h3>
+                            <p>Research project exploring machine learning applications in personalized education.</p>
+                            <div class="project-meta">
+                                <div class="project-author">
+                                    <img src="https://via.placeholder.com/24x24/ef4444/ffffff?text=AL" alt="Author">
+                                    <span>Anna Lee</span>
+                                </div>
+                                <div class="project-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>4.6 (18)</span>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Machine Learning</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="action-btn like-btn"><i class="fas fa-heart"></i> 20</button>
+                                <button class="action-btn comment-btn"><i class="fas fa-comment"></i> 6</button>
+                                <button class="action-btn share-btn"><i class="fas fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Direct Messages Section -->
+            <section id="messages" class="content-section">
+                <div class="section-header">
+                    <h1>Direct Messages</h1>
+                    <p>Private conversations with other students</p>
+                </div>
+                
+                <div class="messages-layout">
+                    <div class="conversations-list">
+                        <div class="conversation-item active">
+                            <div class="conversation-avatar">
+                                <img src="https://via.placeholder.com/40x40/10b981/ffffff?text=SM" alt="User">
+                            </div>
+                            <div class="conversation-info">
+                                <span class="conversation-name">Sarah Miller</span>
+                                <span class="conversation-preview">Hey! I saw your project...</span>
+                                <span class="conversation-time">2 min ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://via.placeholder.com/40x40/f59e0b/ffffff?text=MK" alt="User">
+                            </div>
+                            <div class="conversation-info">
+                                <span class="conversation-name">Mike Kim</span>
+                                <span class="conversation-preview">Thanks for the feedback!</span>
+                                <span class="conversation-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://via.placeholder.com/40x40/ef4444/ffffff?text=AL" alt="User">
+                            </div>
+                            <div class="conversation-info">
+                                <span class="conversation-name">Anna Lee</span>
+                                <span class="conversation-preview">Would love to collaborate...</span>
+                                <span class="conversation-time">3 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-area">
+                        <div class="chat-header">
+                            <div class="chat-user-info">
+                                <img src="https://via.placeholder.com/40x40/10b981/ffffff?text=SM" alt="User">
+                                <div>
+                                    <span class="chat-user-name">Sarah Miller</span>
+                                    <span class="chat-user-status">RHIMBS • Online</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages-area">
+                        </div>
+                        
+                        <div class="dm-input-container">
+                            <input type="text" placeholder="Type a message..." id="dm-input">
+                            <button class="dm-send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <h1>My Profile</h1>
+                    <p>Manage your profile and showcase your work</p>
+                </div>
+                
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <img src="https://via.placeholder.com/120x120/6366f1/ffffff?text=JD" alt="Profile">
+                        </div>
+                        <div class="profile-info">
+                            <h2>John Doe</h2>
+                            <p class="profile-school">Computer Science Student at CUIB</p>
+                            <p class="profile-bio">Passionate about mobile app development and user experience design. Always looking for new collaboration opportunities!</p>
+                            <div class="profile-skills">
+                                <span class="skill-tag">React Native</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">UI/UX Design</span>
+                                <span class="skill-tag">Firebase</span>
+                            </div>
+                            <div class="profile-actions">
+                                <button class="btn-primary">Edit Profile</button>
+                                <button class="btn-secondary">Share Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">127</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">4.7</span>
+                            <span class="stat-label">Avg Rating</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-projects">
+                        <h3>My Projects</h3>
+                        <div class="profile-projects-grid">
+                            <div class="profile-project-card">
+                                <img src="https://via.placeholder.com/200x150/6366f1/ffffff?text=Smart+Campus" alt="Project">
+                                <div class="profile-project-info">
+                                    <h4>Smart Campus App</h4>
+                                    <div class="profile-project-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-project-card">
+                                <img src="https://via.placeholder.com/200x150/10b981/ffffff?text=Task+Manager" alt="Project">
+                                <div class="profile-project-info">
+                                    <h4>Task Manager</h4>
+                                    <div class="profile-project-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-project-card">
+                                <img src="https://via.placeholder.com/200x150/f59e0b/ffffff?text=Portfolio+Site" alt="Project">
+                                <div class="profile-project-info">
+                                    <h4>Portfolio Website</h4>
+                                    <div class="profile-project-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.6</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Submission Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Project</h2>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="project-form" class="project-form">
+                <div class="form-group">
+                    <label for="project-title">Project Title *</label>
+                    <input type="text" id="project-title" name="title" required placeholder="Enter your project title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="project-description">Description *</label>
+                    <textarea id="project-description" name="description" required placeholder="Describe your project..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-skill">Primary Skill *</label>
+                        <select id="project-skill" name="skill" required>
+                            <option value="">Select a skill</option>
+                            <option value="design">Design</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="programming">Programming</option>
+                            <option value="research">Research</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-school">School *</label>
+                        <select id="project-school" name="school" required>
+                            <option value="">Select your school</option>
+                            <option value="cuib">CUIB</option>
+                            <option value="rhimbs">RHIMBS</option>
+                            <option value="hibmat">HIBMAT</option>
+                            <option value="ub">UB</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="project-tags">Technologies/Tags</label>
+                    <input type="text" id="project-tags" name="tags" placeholder="e.g., React, Node.js, Python (comma separated)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="project-image">Project Image URL</label>
+                    <input type="url" id="project-image" name="image" placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-project">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Project Upload Success Popup -->
+    <div id="project-success-popup" class="project-success-popup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Project Uploaded Successfully!</h2>
+            <p>Your project has been added to the platform and is now visible to other students.</p>
+            <button id="close-popup" class="popup-button">Continue Exploring</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

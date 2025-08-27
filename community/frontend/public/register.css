@@ -1,0 +1,27 @@
+/* Professional styling for the school/university dropdown in the registration form */
+.styled-dropdown {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    appearance: none;
+    outline: none;
+}
+.styled-dropdown:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    background: #fff;
+}
+.styled-dropdown option {
+    color: #333;
+    background: #fff;
+    font-size: 1rem;
+}
+body{
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}

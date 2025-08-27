@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Community Platform</title>
+    <meta name="description" content="A communication platform for students to connect, chat, and share resources">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <link rel="stylesheet" href="register.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading Student Community Platform...</p>
+        </div>
+    </div>
+
+
+    <!-- Authentication Container -->
+    <div id="auth-container" class="auth-container">
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form active">
+            <div class="auth-header">
+                <h1><i class="fas fa-graduation-cap"></i> Student Community</h1>
+                <p>Connect with fellow students and share knowledge</p>
+            </div>
+            
+            <form id="login-form-element">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            
+            <div class="auth-switch">
+                <p>Don't have an account? <a href="#" id="show-register">Sign up here</a></p>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="auth-form">
+            <div class="auth-header">
+                <h1><i class="fas fa-graduation-cap"></i> Join Community</h1>
+                <p>Create your account to get started</p>
+            </div>
+            
+            <form id="register-form-element">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-school">School/University</label>
+                    <select id="register-school" name="school" required class="styled-dropdown">
+                        <option value="">Select School/University</option>
+                        <option value="University Of Buea">University Of Buea</option>
+                        <option value="RHIMBS">RHIMBS</option>
+                        <option value="HIBMAT">HIBMAT</option>
+                        <option value="CUIB">CUIB</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                   <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            
+            <div class="auth-switch">
+                <p>Already have an account? <a href="#" id="show-login">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    
+    <div id="app-container" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-graduation-cap"></i> Student Community</h1>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-container">
+                    <input type="text" id="user-search" placeholder="Search users...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-menu">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="user-info">
+                            <span id="user-name">User Name</span>
+                            <span id="user-email">user@email.com</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="profile-link"><i class="fas fa-user-edit"></i> Profile</a>
+                        <a href="#" id="settings-link"><i class="fas fa-cog"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="app-main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active" data-section="groups">
+                            <i class="fas fa-users"></i>
+                            <span>Groups</span>
+                        </li>
+                        <li class="nav-item" data-section="private-chat">
+                            <i class="fas fa-comments"></i>
+                            <span>Private Chat</span>
+                            <span class="notification-badge" id="private-chat-badge">0</span>
+                        </li>
+                        <li class="nav-item" data-section="resources">
+                            <i class="fas fa-folder"></i>
+                            <span>Resources</span>
+                        </li>
+                        <li class="nav-item" data-section="admin" id="admin-nav" style="display: none;">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Admin</span>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Groups Section -->
+                <section id="groups-section" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> Groups</h2>
+                    </div>
+                    
+                    <div class="groups-container">
+                        <div class="groups-list" id="groups-list">
+                            <!-- Groups will be loaded here -->
+                        </div>
+                        
+                        <div class="chat-container" id="group-chat-container">
+                            <div class="chat-placeholder">
+                                <i class="fas fa-comments"></i>
+                                <h3>Select a group to start chatting</h3>
+                                <p>Choose a group from the left to view messages and participate in discussions</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Private Chat Section -->
+                <section id="private-chat-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-comments"></i> Private Messages</h2>
+                        <button class="btn btn-secondary" id="new-chat-btn">
+                            <i class="fas fa-plus"></i> New Chat
+                        </button>
+                    </div>
+                    
+                    <div class="private-chat-container">
+                        <div class="conversations-list" id="conversations-list">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                        
+                        <div class="chat-container" id="private-chat-container">
+                            <div class="chat-placeholder">
+                                <i class="fas fa-envelope"></i>
+                                <h3>Select a conversation</h3>
+                                <p>Choose a conversation from the left or start a new one</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resources Section -->
+                <section id="resources-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-folder"></i> Resources</h2>
+                        <div class="section-actions">
+                            <select id="resource-group-filter">
+                                <option value="">Select Group</option>
+                            </select>
+                            <button class="btn btn-primary" id="upload-resource-btn">
+                                <i class="fas fa-upload"></i> Upload Resource
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-filters">
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="resource-category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="document">Documents</option>
+                                <option value="image">Images</option>
+                                <option value="video">Videos</option>
+                                <option value="audio">Audio</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Search:</label>
+                            <input type="text" id="resource-search" placeholder="Search resources...">
+                        </div>
+                    </div>
+                    
+                    <div class="resources-grid" id="resources-grid">
+                        <!-- Resources will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Admin Section -->
+                <section id="admin-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shield-alt"></i> Administration</h2>
+                    </div>
+                    
+                    <div class="admin-tabs">
+                        <button class="tab-btn active" data-tab="users">Users</button>
+                        <button class="tab-btn" data-tab="groups">Groups</button>
+                        <button class="tab-btn" data-tab="statistics">Statistics</button>
+                    </div>
+                    
+                    <div class="admin-content">
+                        <div id="admin-users" class="admin-tab-content active">
+                            <!-- Users management will be loaded here -->
+                        </div>
+                        
+                        <div id="admin-groups" class="admin-tab-content">
+                            <!-- Groups management will be loaded here -->
+                        </div>
+                        
+                        <div id="admin-statistics" class="admin-tab-content">
+                            <!-- Statistics will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Chat Modal -->
+    <div id="new-chat-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start New Conversation</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Search Users:</label>
+                    <input type="text" id="new-chat-search" placeholder="Type to search users...">
+                </div>
+                <div class="users-list" id="new-chat-users-list">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Resource Modal -->
+    
+    <div id="upload-resource-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Resource</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="upload-resource-form">
+                    <div class="form-group">
+                        <label for="resource-title">Title:</label>
+                        <input type="text" id="resource-title" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resource-description">Description:</label>
+                        <textarea id="resource-description" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resource-group">Group:</label>
+                        <select id="resource-group" name="groupId" required>
+                            <option value="">Select Group</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resource-file">File:</label>
+                        <input type="file" id="resource-file" name="file" required>
+                        <small>Max file size: 10MB</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resource-tags">Tags (comma-separated):</label>
+                        <input type="text" id="resource-tags" name="tags" placeholder="e.g., study, notes, exam">
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Scripts -->
+   <!--- <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>-->
+    <!--<script src="../src/js/api.js"></script>-->
+   <!---<script src="../src/js/auth.js"></script>-->
+    <!--<script src="../src/js/ui.js"></script>-->
+   <!--<script src="../src/js/chat.js"></script>-->
+   <!-- <script src="../src/js/resource.js"></script>-->
+   <!--<script src="../src/js/main.js"></script>-->
+</body>
+</html>
+
